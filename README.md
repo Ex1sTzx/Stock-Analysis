@@ -119,6 +119,34 @@ Forecast = domain prediction + GP residual prediction
 
 ---
 
+## 🧠 Deep Dive: Gaussian Process Regression
+
+This project utilizes **Gaussian Process Regression (GPR)** from `scikit-learn` to model the uncertainty and non-linearities in stock price movements.
+
+### Why GPR?
+Unlike standard linear regression, GPR is a non-parametric Bayesian approach that provide:
+- **Calibrated Uncertainty:** Instead of a single point prediction, it provides a probability distribution (Gaussian) for every prediction, allowing us to visualize 68% and 99% confidence intervals.
+- **Kernel Flexibility:** We use a **Radial Basis Function (RBF)** kernel to capture smooth, non-linear trends, combined with a **WhiteKernel** to account for noise/volatility in the data.
+- **Refinement:** The model uses the residuals from an exponential growth "domain model" as its input, meaning the ML only has to learn the *irregularity* of the market, not the entire price action.
+
+### Mathematical Citation
+The implementation follows the principles outlined in *Gaussian Processes for Machine Learning* (Rasmussen and Williams, 2006), treating the stock price residuals as a collection of random variables, any finite number of which have a joint Gaussian distribution.
+
+---
+
+## 📚 References & Further Reading
+
+### Machine Learning (Gaussian Processes)
+*   **Book:** [*Gaussian Processes for Machine Learning*](http://www.gaussianprocess.org/gpml/) by Rasmussen and Williams (2006). The definitive text on the subject.
+*   **Visual Guide:** [A Visual Exploration of Gaussian Processes](https://distill.pub/2019/visual-exploration-gaussian-processes/) (Distill.pub) — excellent for understanding kernels and Bayesian uncertainty.
+*   **Documentation:** [Scikit-learn Gaussian Process Regression](https://scikit-learn.org/stable/modules/gaussian_process.html) — Technical implementation details of the model used in this app.
+
+### Financial Markets
+*   **Course:** [Financial Markets](https://www.coursera.org/learn/financial-markets-global) by Robert Shiller (Yale University). Influenced the baseline domain model assumptions.
+*   **Concept:** [Brownian Motion in Finance](https://en.wikipedia.org/wiki/Brownian_model_of_financial_markets) — Understanding the stochastic nature of market price residuals.
+
+---
+
 ## 📦 Dependencies
 
 | Package | Purpose |
