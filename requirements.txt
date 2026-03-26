@@ -1,0 +1,22 @@
+# ── Core ML / data ─────────────────────────────────────────────────────────────
+numpy
+pandas
+scipy
+scikit-learn
+yfinance
+
+# ── Web app ────────────────────────────────────────────────────────────────────
+streamlit
+plotly
+
+# ── AI / LLM ───────────────────────────────────────────────────────────────────
+openai
+python-dotenv
+
+# ── Sentiment analysis ─────────────────────────────────────────────────────────
+feedparser
+vaderSentiment
+
+# ── Optional: visualisation helpers ────────────────────────────────────────────
+matplotlib
+seaborn

@@ -1,78 +1,138 @@
-# time-series-analysis (TSA)
+# 📈 Stock Time-Series Analysis
 
+A **Python + Streamlit** dashboard that forecasts stock prices using a hybrid model:
 
-There have been several attempts to predict financial markets and stock prices using time series analysis. Many of them were not successful!
-Neither trading nor investing decisions should be influenced by this repository or the code, which is built only to introduce and demonstrate a methodology for time series modeling.
-No responsibility is taken for correctness or completeness of historic, current or future data, models, information and / or predictions!
-https://github.com/christiansimonis/time-series-analysis
+1. **Exponential domain model** — anchors the long-term trajectory to an assumed market growth rate.
+2. **Gaussian Process Regression (GPR)** — learns non-linear residuals with calibrated uncertainty estimates.
 
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/forecast_exmpl.JPG)
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/pred_dailyret.JPG)
+Includes a **live market sentiment analyser** powered by VADER NLP and an **AI Data Scientist chat** via OpenRouter.
 
+> ⚠️ **Disclaimer:** For educational purposes only. Not financial advice.
 
+---
 
-# 1) Stock_TSA class
+## ✨ Features
 
-Approach: The TSA class models a yearly return rate, combined with a probabilistic model.
-While the general growth rate of the stock or index is described in a domain model, especially non-efficient artifacts are modeled in a probabilistic way, including these parts that the domain model is not capable of describing. Assumptions rely on the course _financial markets_ by Robert Shiller. 
-Information links (no promotion): https://www.coursera.org/learn/financial-markets-global and https://en.wikipedia.org/wiki/Brownian_model_of_financial_markets
+| Feature | Description |
+|---|---|
+| 📈 Interactive Price Chart | Plotly chart with 68 % / 99 % confidence bands |
+| 🎯 Backtest Metrics | Train/Test MAE & RMSE with delta indicators |
+| 💬 AI Chat | Ask an AI analyst about your model results (OpenRouter) |
+| 📰 Sentiment Analyser | Real-time news headlines scored with VADER NLP |
+| 🖥️ CLI Backtest | Run `scripts/backtest.py` without the web UI |
 
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/mdl_perf.JPG)
+---
 
- 
-# 2) RUN files demonstrate use cases, such as:
+## 📁 Project Structure
 
-* 2.1) RUN_Stock_historic_TSA: evaluates the performance of the Stock_TSA class based on historical data, using the Nasdaq 100 index as an example.
+```
+├── app.py                 # Streamlit dashboard (entry point)
+├── src/
+│   ├── model.py           # StockAnalyzer — domain + Gaussian Process model
+│   └── sentiment.py       # News sentiment fetcher (VADER + RSS)
+├── scripts/
+│   └── backtest.py        # CLI backtest runner (argparse)
+├── .env.example           # API key template
+├── requirements.txt
+└── README.md
+```
 
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/res_eval.JPG) 
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/pred_eval.JPG)
+---
 
-* 2.2) RUN_Stock-Forecast: demonstrates two forecasting methodologies, using the class Stock_TSA and Neural Prophet.
+## 🚀 Quick Start
 
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/pred_future.JPG)
+### 1. Clone & enter the project
+```bash
+git clone <your-repo-url>
+cd time-series-analysis-1
+```
 
-* 2.3) RUN_Pred-optimization: enables a predictive portfolio optimization, utilizing the class Stock_TSA for prediction, followed by a monte carlo simulation.
+### 2. Create a virtual environment
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
+```
 
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/pred_opt.JPG)
-![alt text](https://github.com/christiansimonis/time-series-analysis/blob/master/vis/pred_weights.JPG)
-             
-           
-            
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
 
+### 4. Configure environment variables
+```bash
+copy .env.example .env   # Windows
+cp .env.example .env     # macOS/Linux
+```
+Open `.env` and add your OpenRouter API key (get one free at [openrouter.ai/keys](https://openrouter.ai/keys)):
+```
+OPENROUTER_API_KEY=sk-or-v1-...
+```
+> The app works without a key — the AI chat feature will be disabled.
 
-# Disclaimer
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+### 5. Run the dashboard
+```bash
+streamlit run app.py
+```
+Opens at **http://localhost:8501**.
 
+---
 
-# Acknowledgements
-* https://www.coursera.org/learn/financial-markets-global (no promotion)
-* https://finquant.readthedocs.io
-* https://pypi.org/project/yfinance/
+## 🖥️ CLI Backtest
 
-Thanks and reference to:
-(Name,                                 Version,                       License)  
-* FinQuant,                            v0.2.2,                        MIT License,                                 Copyright (c) 2019, Frank Milthaler.             
-* numpy,                               v1.19.5,                       BSD,                                         Copyright (c) 2005-2020, NumPy Developers.   
-* yfinance,                            v0.1.59,                       Apache License, Version 2.0,                 Copyright (c) January 2004, Ran Aroussi.
-* matplotlib,                          v3.4.2,                        Python Software Foundation License,          Copyright (c) 2002 - 2012, John Hunter, Darren Dale, Eric Firing, Michael Droettboom and the Matplotlib development team; 2012 - 2021 The Matplotlib development team.
-* scikit-learn,                        v0.23.1,                       BSD 3-Clause License,                        Copyright (c) 2007-2021, The scikit-learn developers.
-* pandas,                              v1.2.4,                        BSD 3-Clause License                         Copyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team.
-* seaborn,                             v0.11.1,                       BSD 3-Clause "New" or "Revised" License,     Copyright (c) 2012-2021, Michael L. Waskom.
-* scipy,                               v1.5.2,                        BSD 3-Clause "New" or "Revised" License,     Copyright (c) 2001-2002, Enthought, Inc.  2003-2019, SciPy Developers.
-* neuralprophet,                       v0.2.7,                        MIT License,                                 Copyright (c) 2020, Oskar Triebe.
+```bash
+python scripts/backtest.py --ticker MSFT --start 2019-01-01 --split 0.7
+```
 
-# Contact and collaboration
-* [LinkedIn](https://www.linkedin.com/in/christiansimonis/)
-* [GitHub](https://github.com/login?return_to=%2Fchristiansimonis)
-* [Forks](https://github.com/christiansimonis/time-series-analysis/network/members)
-* [Stargazers](https://github.com/christiansimonis/time-series-analysis/stargazers)
+| Flag | Default | Description |
+|---|---|---|
+| `--ticker` | `AAPL` | Yahoo Finance symbol |
+| `--start` | `2018-01-01` | Start date (YYYY-MM-DD) |
+| `--split` | `0.65` | Training fraction (0–1) |
+| `--length-scale` | `1.2` | GP kernel length scale |
+| `--restarts` | `5` | GP optimiser restarts |
+| `--no-plot` | off | Skip matplotlib plots |
+
+---
+
+## 🔬 How the Model Works
+
+```
+Raw Prices
+    │
+    ▼
+[Exponential Domain Model]  →  long-term growth baseline (7% annual return)
+    │
+    ▼  residuals = actual − domain
+[Gaussian Process Regressor]  →  non-linear residual fit + uncertainty
+    │
+    ▼
+Forecast = domain prediction + GP residual prediction
+```
+
+**Key parameters:**
+- **Length Scale (L):** Low → fits short-term noise. High → follows macro trend.
+- **Optimizer Restarts (N):** More = better fit, slower runtime.
+- **Train Split:** Higher = more training data, smaller validation window.
+
+---
+
+## 📦 Dependencies
+
+| Package | Purpose |
+|---|---|
+| `yfinance` | Historical price data (Yahoo Finance) |
+| `scikit-learn` | Gaussian Process Regressor, MinMaxScaler |
+| `scipy` | Exponential curve fitting |
+| `streamlit` | Web dashboard |
+| `plotly` | Interactive charts |
+| `openai` | OpenRouter API client |
+| `feedparser` + `vaderSentiment` | News sentiment analysis |
+
+---
+
+## 📄 License
+
+MIT — free to use, modify, and distribute with attribution.
